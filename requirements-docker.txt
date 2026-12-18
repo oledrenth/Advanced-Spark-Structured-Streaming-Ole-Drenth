@@ -1,0 +1,2 @@
+# Extra Python packages for the Docker image (pyspark itself comes with /opt/spark).
+kafka-python==2.2.15

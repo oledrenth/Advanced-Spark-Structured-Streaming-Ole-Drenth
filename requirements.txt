@@ -1,0 +1,3 @@
+# Local .venv (see scripts/local_setup.sh). Spark version matches the Docker image.
+pyspark==3.5.3
+kafka-python==2.2.15
