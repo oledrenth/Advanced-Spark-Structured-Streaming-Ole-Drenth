@@ -1,0 +1,14 @@
+$ ./scripts/local.sh spark/streaming_app.py --query tumbling --mode complete --sink batchlog --fresh --tag local
+09:58:56 WARN Utils: Your hostname, Oles-MacBook-Air-7.local resolves to a loopback address: 127.0.0.1; using 192.168.99.155 instead (on interface en0)
+09:58:56 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+The jars for the packages stored in: /Users/oledrenth/.ivy2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+[app] Spark 3.5.3 master=local[2] query=tumbling_complete_batchlog_local topic=events_raw watermark=10 minutes window=5 minutes slide=1 minute gap=2 minutes mode=complete sink=batchlog trigger=availableNow
+[app] started: ['tumbling_complete_batchlog_local']
+[progress] tumbling_complete_batchlog_local
+   batch   0: in=1000 watermark=1970-01-01T00:00:00.000Z max=2025-12-17T13:29:07.068Z state=259 dropped_by_watermark=0 sink_rows=-1
+[app] finished tumbling_complete_batchlog_local
+tumbling: python expects 259 (window, device) groups / 290 event-assignments; spark emitted 259 groups / 290
+  identical: 259   different count: 0   not emitted by spark: 0   only in spark: 0
+[producer] #1: {"device_id": "sensor-901", "event_time": "2025-12-17T10:30:00", "temperature": 23.0, "cou
+[producer] sent 1 messages from data/probe/phase2_advance.json to topic 'events_probe' via localhost:39092

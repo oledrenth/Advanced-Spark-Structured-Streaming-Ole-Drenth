@@ -1,0 +1,4 @@
+$ ./scripts/spark.sh --query tumbling --mode update --sink json --fresh
+[app] Spark 3.5.3 master=local[2] query=tumbling_update_json topic=events_raw watermark=10 minutes window=5 minutes slide=1 minute gap=2 minutes mode=update sink=json trigger=availableNow
+[app] QUERY REJECTED: AnalysisException: Data source json does not support Update output mode.
+

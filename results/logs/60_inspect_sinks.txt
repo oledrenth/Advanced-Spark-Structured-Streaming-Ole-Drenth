@@ -1,0 +1,96 @@
+== results/sinks/tumbling_append_json (json): 228 rows, files: 3
+root
+ |-- avg_temp: double (nullable = true)
+ |-- device_id: string (nullable = true)
+ |-- events: long (nullable = true)
+ |-- first_event: string (nullable = true)
+ |-- last_event: string (nullable = true)
+ |-- window_end: string (nullable = true)
+ |-- window_start: string (nullable = true)
+
++--------+---------+------+------------------------+------------------------+------------------------+------------------------+
+|avg_temp|device_id|events|first_event             |last_event              |window_end              |window_start            |
++--------+---------+------+------------------------+------------------------+------------------------+------------------------+
+|-8.81   |sensor-48|1     |2025-12-17T12:08:07.064Z|2025-12-17T12:08:07.064Z|2025-12-17T12:10:00.000Z|2025-12-17T12:05:00.000Z|
+|-7.56   |sensor-38|1     |2025-12-17T11:44:07.064Z|2025-12-17T11:44:07.064Z|2025-12-17T11:45:00.000Z|2025-12-17T11:40:00.000Z|
+|-6.9    |sensor-40|1     |2025-12-17T11:45:07.066Z|2025-12-17T11:45:07.066Z|2025-12-17T11:50:00.000Z|2025-12-17T11:45:00.000Z|
++--------+---------+------+------------------------+------------------------+------------------------+------------------------+
+only showing top 3 rows
+
+== results/sinks/tumbling_append_parquet (parquet): 228 rows, files: 3
+root
+ |-- window_start: timestamp (nullable = true)
+ |-- window_end: timestamp (nullable = true)
+ |-- device_id: string (nullable = true)
+ |-- events: long (nullable = false)
+ |-- avg_temp: double (nullable = true)
+ |-- first_event: timestamp (nullable = true)
+ |-- last_event: timestamp (nullable = true)
+
++-------------------+-------------------+---------+------+--------+--------------------------+--------------------------+
+|window_start       |window_end         |device_id|events|avg_temp|first_event               |last_event                |
++-------------------+-------------------+---------+------+--------+--------------------------+--------------------------+
+|2025-12-17 11:25:00|2025-12-17 11:30:00|sensor-13|1     |46.96   |2025-12-17 11:29:07.065714|2025-12-17 11:29:07.065714|
+|2025-12-17 11:30:00|2025-12-17 11:35:00|sensor-18|1     |1.59    |2025-12-17 11:30:07.064062|2025-12-17 11:30:07.064062|
+|2025-12-17 11:30:00|2025-12-17 11:35:00|sensor-22|1     |34.57   |2025-12-17 11:33:07.068393|2025-12-17 11:33:07.068393|
++-------------------+-------------------+---------+------+--------+--------------------------+--------------------------+
+only showing top 3 rows
+
+== results/sinks/session_append_json (json): 245 rows, files: 3
+root
+ |-- avg_temp: double (nullable = true)
+ |-- device_id: string (nullable = true)
+ |-- events: long (nullable = true)
+ |-- first_event: string (nullable = true)
+ |-- last_event: string (nullable = true)
+ |-- window_end: string (nullable = true)
+ |-- window_start: string (nullable = true)
+
++--------+---------+------+------------------------+------------------------+------------------------+------------------------+
+|avg_temp|device_id|events|first_event             |last_event              |window_end              |window_start            |
++--------+---------+------+------------------------+------------------------+------------------------+------------------------+
+|-9.51   |sensor-15|1     |2025-12-17T12:53:07.065Z|2025-12-17T12:53:07.065Z|2025-12-17T12:55:07.065Z|2025-12-17T12:53:07.065Z|
+|-8.81   |sensor-48|1     |2025-12-17T12:08:07.064Z|2025-12-17T12:08:07.064Z|2025-12-17T12:10:07.064Z|2025-12-17T12:08:07.064Z|
+|-7.56   |sensor-38|1     |2025-12-17T11:44:07.064Z|2025-12-17T11:44:07.064Z|2025-12-17T11:46:07.064Z|2025-12-17T11:44:07.064Z|
++--------+---------+------+------------------------+------------------------+------------------------+------------------------+
+only showing top 3 rows
+
+== results/sinks/validate/invalid (json): 710 rows, files: 1
+root
+ |-- all_reasons: array (nullable = true)
+ |    |-- element: string (containsNull = true)
+ |-- kafka_offset: long (nullable = true)
+ |-- kafka_partition: long (nullable = true)
+ |-- raw_payload: string (nullable = true)
+ |-- rejection_reason: string (nullable = true)
+
++----------------------------------------------------------------------------------+------------+---------------+-----------------------------------------------------------------+--------------------+
+|all_reasons                                                                       |kafka_offset|kafka_partition|raw_payload                                                      |rejection_reason    |
++----------------------------------------------------------------------------------+------------+---------------+-----------------------------------------------------------------+--------------------+
+|[legacy_nested_format, missing_device_id, missing_event_time, missing_temperature]|11          |0              |{"meta": {"id": "sensor-6", "country": "Germnay"}, "temp": 43.87}|legacy_nested_format|
+|[legacy_nested_format, missing_device_id, missing_event_time, missing_temperature]|22          |0              |{"meta": {"id": "sensor-26", "country": null}, "temp": 24.81}    |legacy_nested_format|
+|[legacy_nested_format, missing_device_id, missing_event_time, missing_temperature]|35          |0              |{"meta": {"id": "sensor-32", "country": ""}, "temp": 32.54}      |legacy_nested_format|
++----------------------------------------------------------------------------------+------------+---------------+-----------------------------------------------------------------+--------------------+
+only showing top 3 rows
+
+== results/sinks/validate/valid (json): 290 rows, files: 1
+root
+ |-- country: string (nullable = true)
+ |-- device_id: string (nullable = true)
+ |-- event_ts: string (nullable = true)
+ |-- kafka_offset: long (nullable = true)
+ |-- kafka_partition: long (nullable = true)
+ |-- kafka_timestamp: string (nullable = true)
+ |-- status: string (nullable = true)
+ |-- temperature: double (nullable = true)
+ |-- temperature_was_string: boolean (nullable = true)
+
++-------+---------+------------------------+------------+---------------+------------------------+------+-----------+----------------------+
+|country|device_id|event_ts                |kafka_offset|kafka_partition|kafka_timestamp         |status|temperature|temperature_was_string|
++-------+---------+------------------------+------------+---------------+------------------------+------+-----------+----------------------+
+|DE     |sensor-1 |2025-12-17T12:55:07.069Z|905         |0              |2026-12-18T09:34:57.968Z|valid |5.13       |true                  |
+|DE     |sensor-10|2025-12-17T13:02:07.065Z|335         |0              |2026-12-18T09:34:57.957Z|valid |23.39      |false                 |
+|DE     |sensor-11|2025-12-17T11:49:07.063Z|60          |0              |2026-12-18T09:34:57.951Z|valid |40.53      |false                 |
++-------+---------+------------------------+------------+---------------+------------------------+------+-----------+----------------------+
+only showing top 3 rows
+

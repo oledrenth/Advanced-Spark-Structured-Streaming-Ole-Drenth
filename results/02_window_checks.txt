@@ -1,0 +1,156 @@
+## tumbling_complete_batchlog
+tumbling: python expects 259 (window, device) groups / 290 event-assignments; spark emitted 259 groups / 290
+  identical: 259   different count: 0   not emitted by spark: 0   only in spark: 0
+## tumbling_append_batchlog
+tumbling: python expects 259 (window, device) groups / 290 event-assignments; spark emitted 228 groups / 257
+  identical: 228   different count: 0   not emitted by spark: 31   only in spark: 0
+    not emitted: sensor-11  [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-13  [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-17  [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-26  [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-27  [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-3   [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-42  [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-44  [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-45  [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-8   [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-11  [2025-12-17 13:20:00 .. 2025-12-17 13:25:00) expected=1
+    not emitted: sensor-17  [2025-12-17 13:20:00 .. 2025-12-17 13:25:00) expected=1
+  earliest window end not emitted: 2025-12-17 13:20:00
+## tumbling_update_batchlog_trickle100
+tumbling: python expects 259 (window, device) groups / 290 event-assignments; spark emitted 89 groups / 93
+  identical: 83   different count: 6   not emitted by spark: 170   only in spark: 0
+    not emitted: sensor-13  [2025-12-17 11:25:00 .. 2025-12-17 11:30:00) expected=1
+    not emitted: sensor-22  [2025-12-17 11:30:00 .. 2025-12-17 11:35:00) expected=1
+    not emitted: sensor-26  [2025-12-17 11:30:00 .. 2025-12-17 11:35:00) expected=1
+    not emitted: sensor-31  [2025-12-17 11:30:00 .. 2025-12-17 11:35:00) expected=1
+    not emitted: sensor-40  [2025-12-17 11:30:00 .. 2025-12-17 11:35:00) expected=1
+    not emitted: sensor-6   [2025-12-17 11:30:00 .. 2025-12-17 11:35:00) expected=2
+    not emitted: sensor-12  [2025-12-17 11:35:00 .. 2025-12-17 11:40:00) expected=1
+    not emitted: sensor-13  [2025-12-17 11:35:00 .. 2025-12-17 11:40:00) expected=2
+    not emitted: sensor-22  [2025-12-17 11:35:00 .. 2025-12-17 11:40:00) expected=1
+    not emitted: sensor-24  [2025-12-17 11:35:00 .. 2025-12-17 11:40:00) expected=1
+    not emitted: sensor-27  [2025-12-17 11:35:00 .. 2025-12-17 11:40:00) expected=1
+    not emitted: sensor-30  [2025-12-17 11:35:00 .. 2025-12-17 11:40:00) expected=1
+    differs    : sensor-10  [2025-12-17 12:10:00 .. 2025-12-17 12:15:00) expected=2 spark=1
+    differs    : sensor-24  [2025-12-17 12:10:00 .. 2025-12-17 12:15:00) expected=2 spark=1
+    differs    : sensor-28  [2025-12-17 12:10:00 .. 2025-12-17 12:15:00) expected=2 spark=1
+    differs    : sensor-8   [2025-12-17 12:30:00 .. 2025-12-17 12:35:00) expected=2 spark=1
+    differs    : sensor-33  [2025-12-17 12:40:00 .. 2025-12-17 12:45:00) expected=3 spark=1
+    differs    : sensor-38  [2025-12-17 13:00:00 .. 2025-12-17 13:05:00) expected=2 spark=1
+  earliest window end not emitted: 2025-12-17 11:30:00
+## tumbling_update_batchlog_trickle20
+tumbling: python expects 259 (window, device) groups / 290 event-assignments; spark emitted 42 groups / 44
+  identical: 40   different count: 2   not emitted by spark: 217   only in spark: 0
+    not emitted: sensor-13  [2025-12-17 11:25:00 .. 2025-12-17 11:30:00) expected=1
+    not emitted: sensor-18  [2025-12-17 11:30:00 .. 2025-12-17 11:35:00) expected=1
+    not emitted: sensor-22  [2025-12-17 11:30:00 .. 2025-12-17 11:35:00) expected=1
+    not emitted: sensor-26  [2025-12-17 11:30:00 .. 2025-12-17 11:35:00) expected=1
+    not emitted: sensor-31  [2025-12-17 11:30:00 .. 2025-12-17 11:35:00) expected=1
+    not emitted: sensor-40  [2025-12-17 11:30:00 .. 2025-12-17 11:35:00) expected=1
+    not emitted: sensor-43  [2025-12-17 11:30:00 .. 2025-12-17 11:35:00) expected=1
+    not emitted: sensor-6   [2025-12-17 11:30:00 .. 2025-12-17 11:35:00) expected=2
+    not emitted: sensor-9   [2025-12-17 11:30:00 .. 2025-12-17 11:35:00) expected=1
+    not emitted: sensor-12  [2025-12-17 11:35:00 .. 2025-12-17 11:40:00) expected=1
+    not emitted: sensor-13  [2025-12-17 11:35:00 .. 2025-12-17 11:40:00) expected=2
+    not emitted: sensor-22  [2025-12-17 11:35:00 .. 2025-12-17 11:40:00) expected=1
+    differs    : sensor-28  [2025-12-17 11:45:00 .. 2025-12-17 11:50:00) expected=2 spark=1
+    differs    : sensor-38  [2025-12-17 13:00:00 .. 2025-12-17 13:05:00) expected=2 spark=1
+  earliest window end not emitted: 2025-12-17 11:30:00
+## tumbling_update_batchlog_trickle100_nowm
+tumbling: python expects 259 (window, device) groups / 290 event-assignments; spark emitted 259 groups / 290
+  identical: 259   different count: 0   not emitted by spark: 0   only in spark: 0
+## sliding_complete_batchlog
+sliding: python expects 1316 (window, device) groups / 1450 event-assignments; spark emitted 1316 groups / 1450
+  identical: 1316   different count: 0   not emitted by spark: 0   only in spark: 0
+## sliding_update_batchlog
+sliding: python expects 1316 (window, device) groups / 1450 event-assignments; spark emitted 1316 groups / 1450
+  identical: 1316   different count: 0   not emitted by spark: 0   only in spark: 0
+## sliding_append_batchlog
+sliding: python expects 1316 (window, device) groups / 1450 event-assignments; spark emitted 1177 groups / 1304
+  identical: 1177   different count: 0   not emitted by spark: 139   only in spark: 0
+    not emitted: sensor-11  [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-13  [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-17  [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-26  [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-27  [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-3   [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-42  [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-44  [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-45  [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-8   [2025-12-17 13:15:00 .. 2025-12-17 13:20:00) expected=1
+    not emitted: sensor-11  [2025-12-17 13:16:00 .. 2025-12-17 13:21:00) expected=1
+    not emitted: sensor-13  [2025-12-17 13:16:00 .. 2025-12-17 13:21:00) expected=1
+  earliest window end not emitted: 2025-12-17 13:20:00
+## sliding_update_batchlog_trickle100
+sliding: python expects 1316 (window, device) groups / 1450 event-assignments; spark emitted 441 groups / 453
+  identical: 399   different count: 42   not emitted by spark: 875   only in spark: 0
+    not emitted: sensor-13  [2025-12-17 11:25:00 .. 2025-12-17 11:30:00) expected=1
+    not emitted: sensor-13  [2025-12-17 11:26:00 .. 2025-12-17 11:31:00) expected=1
+    not emitted: sensor-26  [2025-12-17 11:26:00 .. 2025-12-17 11:31:00) expected=1
+    not emitted: sensor-13  [2025-12-17 11:27:00 .. 2025-12-17 11:32:00) expected=1
+    not emitted: sensor-26  [2025-12-17 11:27:00 .. 2025-12-17 11:32:00) expected=1
+    not emitted: sensor-6   [2025-12-17 11:27:00 .. 2025-12-17 11:32:00) expected=1
+    not emitted: sensor-13  [2025-12-17 11:28:00 .. 2025-12-17 11:33:00) expected=1
+    not emitted: sensor-26  [2025-12-17 11:28:00 .. 2025-12-17 11:33:00) expected=1
+    not emitted: sensor-40  [2025-12-17 11:28:00 .. 2025-12-17 11:33:00) expected=1
+    not emitted: sensor-6   [2025-12-17 11:28:00 .. 2025-12-17 11:33:00) expected=1
+    not emitted: sensor-13  [2025-12-17 11:29:00 .. 2025-12-17 11:34:00) expected=1
+    not emitted: sensor-22  [2025-12-17 11:29:00 .. 2025-12-17 11:34:00) expected=1
+    differs    : sensor-31  [2025-12-17 11:42:00 .. 2025-12-17 11:47:00) expected=2 spark=1
+    differs    : sensor-8   [2025-12-17 11:42:00 .. 2025-12-17 11:47:00) expected=2 spark=1
+    differs    : sensor-31  [2025-12-17 11:43:00 .. 2025-12-17 11:48:00) expected=2 spark=1
+    differs    : sensor-8   [2025-12-17 11:43:00 .. 2025-12-17 11:48:00) expected=2 spark=1
+    differs    : sensor-45  [2025-12-17 11:44:00 .. 2025-12-17 11:49:00) expected=2 spark=1
+    differs    : sensor-8   [2025-12-17 11:44:00 .. 2025-12-17 11:49:00) expected=2 spark=1
+    differs    : sensor-45  [2025-12-17 11:47:00 .. 2025-12-17 11:52:00) expected=2 spark=1
+    differs    : sensor-45  [2025-12-17 11:48:00 .. 2025-12-17 11:53:00) expected=2 spark=1
+    differs    : sensor-9   [2025-12-17 12:04:00 .. 2025-12-17 12:09:00) expected=2 spark=1
+    differs    : sensor-10  [2025-12-17 12:06:00 .. 2025-12-17 12:11:00) expected=2 spark=1
+    differs    : sensor-10  [2025-12-17 12:07:00 .. 2025-12-17 12:12:00) expected=2 spark=1
+    differs    : sensor-24  [2025-12-17 12:07:00 .. 2025-12-17 12:12:00) expected=2 spark=1
+  earliest window end not emitted: 2025-12-17 11:30:00
+## session_complete_batchlog
+session: python expects 271 (window, device) groups / 290 event-assignments; spark emitted 271 groups / 290
+  identical: 271   different count: 0   not emitted by spark: 0   only in spark: 0
+## session_append_batchlog
+session: python expects 271 (window, device) groups / 290 event-assignments; spark emitted 245 groups / 263
+  identical: 245   different count: 0   not emitted by spark: 26   only in spark: 0
+    not emitted: sensor-13  [2025-12-17 13:18:07.064373 .. 2025-12-17 13:20:07.064373) expected=1
+    not emitted: sensor-44  [2025-12-17 13:18:07.064557 .. 2025-12-17 13:20:07.064557) expected=1
+    not emitted: sensor-27  [2025-12-17 13:18:07.067629 .. 2025-12-17 13:20:07.067629) expected=1
+    not emitted: sensor-45  [2025-12-17 13:19:07.067424 .. 2025-12-17 13:21:07.067424) expected=1
+    not emitted: sensor-25  [2025-12-17 13:20:07.063302 .. 2025-12-17 13:22:07.063302) expected=1
+    not emitted: sensor-34  [2025-12-17 13:20:07.067883 .. 2025-12-17 13:22:07.067883) expected=1
+    not emitted: sensor-24  [2025-12-17 13:20:07.068063 .. 2025-12-17 13:22:07.068063) expected=1
+    not emitted: sensor-11  [2025-12-17 13:21:07.068528 .. 2025-12-17 13:23:07.068528) expected=1
+    not emitted: sensor-21  [2025-12-17 13:22:07.063498 .. 2025-12-17 13:24:07.063498) expected=1
+    not emitted: sensor-43  [2025-12-17 13:22:07.067720 .. 2025-12-17 13:24:07.067720) expected=1
+    not emitted: sensor-18  [2025-12-17 13:22:07.067807 .. 2025-12-17 13:24:07.067807) expected=1
+    not emitted: sensor-17  [2025-12-17 13:23:07.066301 .. 2025-12-17 13:25:07.066301) expected=1
+  earliest window end not emitted: 2025-12-17 13:20:07.064373
+## session_complete_batchlog_trickle100
+session: python expects 271 (window, device) groups / 290 event-assignments; spark emitted 90 groups / 91
+  identical: 83   different count: 0   not emitted by spark: 188   only in spark: 7
+    not emitted: sensor-13  [2025-12-17 11:29:07.065714 .. 2025-12-17 11:31:07.065714) expected=1
+    not emitted: sensor-26  [2025-12-17 11:30:07.068504 .. 2025-12-17 11:32:07.068504) expected=1
+    not emitted: sensor-6   [2025-12-17 11:31:07.065352 .. 2025-12-17 11:33:07.065352) expected=1
+    not emitted: sensor-40  [2025-12-17 11:32:07.065341 .. 2025-12-17 11:34:07.065341) expected=1
+    not emitted: sensor-31  [2025-12-17 11:33:07.067859 .. 2025-12-17 11:35:07.067859) expected=1
+    not emitted: sensor-22  [2025-12-17 11:33:07.068393 .. 2025-12-17 11:35:07.068393) expected=1
+    not emitted: sensor-6   [2025-12-17 11:34:07.066573 .. 2025-12-17 11:36:07.066573) expected=1
+    not emitted: sensor-44  [2025-12-17 11:35:07.066797 .. 2025-12-17 11:37:07.066797) expected=1
+    not emitted: sensor-5   [2025-12-17 11:35:07.069182 .. 2025-12-17 11:37:07.069182) expected=1
+    not emitted: sensor-24  [2025-12-17 11:36:07.065495 .. 2025-12-17 11:38:07.065495) expected=1
+    not emitted: sensor-30  [2025-12-17 11:36:07.066604 .. 2025-12-17 11:38:07.066604) expected=1
+    not emitted: sensor-13  [2025-12-17 11:36:07.066670 .. 2025-12-17 11:39:07.064945) expected=2
+  earliest window end not emitted: 2025-12-17 11:31:07.065714
+## session_complete_batchlog_gap1
+session: python expects 280 (window, device) groups / 290 event-assignments; spark emitted 280 groups / 290
+  identical: 280   different count: 0   not emitted by spark: 0   only in spark: 0
+## session_complete_batchlog_gap5
+session: python expects 236 (window, device) groups / 290 event-assignments; spark emitted 236 groups / 290
+  identical: 236   different count: 0   not emitted by spark: 0   only in spark: 0
+## session_complete_batchlog_gap10
+session: python expects 187 (window, device) groups / 290 event-assignments; spark emitted 187 groups / 290
+  identical: 187   different count: 0   not emitted by spark: 0   only in spark: 0

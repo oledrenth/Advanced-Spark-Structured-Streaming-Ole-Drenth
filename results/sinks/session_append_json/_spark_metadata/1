@@ -1,0 +1,3 @@
+v1
+{"path":"file:///app/results/sinks/session_append_json/part-00000-feb614de-678c-468d-84e7-c12d9194b6ce-c000.json","size":23174,"isDir":false,"modificationTime":1797587277611,"blockReplication":1,"blockSize":33554432,"action":"add"}
+{"path":"file:///app/results/sinks/session_append_json/part-00001-5a7286e8-7f20-4197-87c4-e9e832f77afb-c000.json","size":29878,"isDir":false,"modificationTime":1797587277614,"blockReplication":1,"blockSize":33554432,"action":"add"}

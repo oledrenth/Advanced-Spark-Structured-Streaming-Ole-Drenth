@@ -1,0 +1,93 @@
+{
+  "summary": {
+    "session_complete_batchlog": [
+      {
+        "batchId": 0,
+        "numInputRows": 1000,
+        "watermark": "1970-01-01T00:00:00.000Z",
+        "maxEventTime": "2025-12-17T13:29:07.068Z",
+        "stateRowsTotal": 271,
+        "stateRowsUpdated": 271,
+        "numRowsDroppedByWatermark": 0,
+        "sinkRows": -1
+      }
+    ]
+  },
+  "raw_progress": {
+    "session_complete_batchlog": [
+      {
+        "id": "315045f4-7a36-4123-a1d0-a870c971652c",
+        "runId": "44586616-4cb8-4cc2-8a81-4285491b150c",
+        "name": "session_complete_batchlog",
+        "timestamp": "2026-12-18T09:47:23.455Z",
+        "batchId": 0,
+        "numInputRows": 1000,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 355.99857600569595,
+        "durationMs": {
+          "addBatch": 2367,
+          "commitOffsets": 23,
+          "getBatch": 3,
+          "latestOffset": 9,
+          "queryPlanning": 369,
+          "triggerExecution": 2808,
+          "walCommit": 23
+        },
+        "eventTime": {
+          "avg": "2025-12-17T12:26:50.307Z",
+          "max": "2025-12-17T13:29:07.068Z",
+          "min": "2025-12-17T11:29:07.065Z",
+          "watermark": "1970-01-01T00:00:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "defaultName",
+            "numRowsTotal": 271,
+            "numRowsUpdated": 271,
+            "allUpdatesTimeMs": 60,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 0,
+            "commitTimeMs": 45,
+            "memoryUsedBytes": 96568,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 0,
+            "numStateStoreInstances": 0,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 0,
+              "loadedMapCacheMissCount": 0,
+              "stateOnCurrentVersionSizeBytes": 96280
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "KafkaV2[Subscribe[events_raw]]",
+            "startOffset": null,
+            "endOffset": {
+              "events_raw": {
+                "0": 1000
+              }
+            },
+            "latestOffset": {
+              "events_raw": {
+                "0": 1000
+              }
+            },
+            "numInputRows": 1000,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 355.99857600569595,
+            "metrics": {
+              "avgOffsetsBehindLatest": "0.0",
+              "maxOffsetsBehindLatest": "0",
+              "minOffsetsBehindLatest": "0"
+            }
+          }
+        ],
+        "sink": {
+          "description": "ForeachBatchSink",
+          "numOutputRows": -1
+        }
+      }
+    ]
+  }
+}

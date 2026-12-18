@@ -1,0 +1,12 @@
+[app] Spark 3.5.3 master=local[2] query=validate topic=events_raw watermark=10 minutes window=5 minutes slide=1 minute gap=2 minutes mode=append sink=console trigger=availableNow
+[app] started: ['validate_invalid_kafka', 'validate_invalid', 'validate_valid']
+[progress] validate_invalid_kafka
+   batch   0: in=1000 watermark=None max=None state=None dropped_by_watermark=None sink_rows=710
+[progress] validate_invalid
+   batch   0: in=1000 watermark=None max=None state=None dropped_by_watermark=None sink_rows=-1
+[progress] validate_valid
+   batch   0: in=1000 watermark=None max=None state=None dropped_by_watermark=None sink_rows=-1
+[app] finished validate
+09:35:09 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+09:35:09 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+09:35:09 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.

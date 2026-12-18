@@ -1,0 +1,39 @@
+$ ./scripts/spark.sh --topic events_probe --trigger '2 seconds' --run-seconds 75 --query tumbling --mode update --sink batchlog --fresh --tag probe
+[app] Spark 3.5.3 master=local[2] query=tumbling_update_batchlog_probe topic=events_probe watermark=10 minutes window=5 minutes slide=1 minute gap=2 minutes mode=update sink=batchlog trigger=2 seconds
+[app] started: ['tumbling_update_batchlog_probe']
+----- tumbling_update_batchlog_probe | batch 0 | update | 0 rows -----
+>>> 09:49:17 producing data/probe/phase1_boundaries.json
+[producer] sent 10 messages from data/probe/phase1_boundaries.json to topic 'events_probe' via kafka:19092
+----- tumbling_update_batchlog_probe | batch 1 | update | 5 rows -----
+  sensor-901 [2025-12-17 10:00:00.000000 .. 2025-12-17 10:05:00.000000)  events=2   avg_temp=20.5
+  sensor-901 [2025-12-17 10:05:00.000000 .. 2025-12-17 10:10:00.000000)  events=1   avg_temp=22.0
+  sensor-902 [2025-12-17 10:00:00.000000 .. 2025-12-17 10:05:00.000000)  events=1   avg_temp=18.5
+  sensor-903 [2025-12-17 10:00:00.000000 .. 2025-12-17 10:05:00.000000)  events=3   avg_temp=15.5
+  sensor-903 [2025-12-17 10:05:00.000000 .. 2025-12-17 10:10:00.000000)  events=2   avg_temp=16.75
+----- tumbling_update_batchlog_probe | batch 2 | update | 0 rows -----
+>>> 09:49:28 producing data/probe/phase2_advance.json
+[producer] sent 1 messages from data/probe/phase2_advance.json to topic 'events_probe' via kafka:19092
+----- tumbling_update_batchlog_probe | batch 3 | update | 1 rows -----
+  sensor-901 [2025-12-17 10:30:00.000000 .. 2025-12-17 10:35:00.000000)  events=1   avg_temp=23.0
+----- tumbling_update_batchlog_probe | batch 4 | update | 0 rows -----
+>>> 09:49:39 producing data/probe/phase3_late.json
+[producer] sent 3 messages from data/probe/phase3_late.json to topic 'events_probe' via kafka:19092
+----- tumbling_update_batchlog_probe | batch 5 | update | 1 rows -----
+  sensor-901 [2025-12-17 10:20:00.000000 .. 2025-12-17 10:25:00.000000)  events=1   avg_temp=24.0
+>>> 09:49:50 producing data/probe/phase4_flush.json
+[producer] sent 1 messages from data/probe/phase4_flush.json to topic 'events_probe' via kafka:19092
+----- tumbling_update_batchlog_probe | batch 6 | update | 1 rows -----
+  sensor-901 [2025-12-17 11:00:00.000000 .. 2025-12-17 11:05:00.000000)  events=1   avg_temp=27.0
+----- tumbling_update_batchlog_probe | batch 7 | update | 0 rows -----
+[progress] tumbling_update_batchlog_probe
+   batch   0: in=0    watermark=1970-01-01T00:00:00.000Z max=None state=0 dropped_by_watermark=0 sink_rows=-1
+   batch   1: in=10   watermark=1970-01-01T00:00:00.000Z max=2025-12-17T10:07:00.000Z state=5 dropped_by_watermark=0 sink_rows=-1
+   batch   2: in=0    watermark=2025-12-17T09:57:00.000Z max=None state=5 dropped_by_watermark=0 sink_rows=-1
+   batch   3: in=1    watermark=2025-12-17T09:57:00.000Z max=2025-12-17T10:30:00.000Z state=6 dropped_by_watermark=0 sink_rows=-1
+   batch   4: in=0    watermark=2025-12-17T10:20:00.000Z max=None state=1 dropped_by_watermark=0 sink_rows=-1
+   batch   5: in=3    watermark=2025-12-17T10:20:00.000Z max=2025-12-17T10:21:00.000Z state=2 dropped_by_watermark=2 sink_rows=-1
+   batch   6: in=1    watermark=2025-12-17T10:20:00.000Z max=2025-12-17T11:00:00.000Z state=3 dropped_by_watermark=0 sink_rows=-1
+   batch   7: in=0    watermark=2025-12-17T10:50:00.000Z max=None state=1 dropped_by_watermark=0 sink_rows=-1
+   batch   8: in=0    watermark=2025-12-17T10:50:00.000Z max=None state=1 dropped_by_watermark=0 sink_rows=-1
+[app] finished tumbling_update_batchlog_probe
+09:49:15 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2133 milliseconds

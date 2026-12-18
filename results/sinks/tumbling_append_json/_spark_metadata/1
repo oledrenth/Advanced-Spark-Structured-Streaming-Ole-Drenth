@@ -1,0 +1,3 @@
+v1
+{"path":"file:///app/results/sinks/tumbling_append_json/part-00000-a38a628b-5110-4163-b992-0bf63b127b9c-c000.json","size":22303,"isDir":false,"modificationTime":1797587159411,"blockReplication":1,"blockSize":33554432,"action":"add"}
+{"path":"file:///app/results/sinks/tumbling_append_json/part-00001-a1868029-c9ac-44d6-9267-016e2ae48340-c000.json","size":27071,"isDir":false,"modificationTime":1797587159413,"blockReplication":1,"blockSize":33554432,"action":"add"}

@@ -1,0 +1,11 @@
+reason                        python ref   spark
+VALID                                290     290
+malformed_json                       193     193
+legacy_nested_format                 123     123
+missing_temperature                  106     106
+sentinel_temperature_-999            100     100
+non_numeric_temperature               97      97
+missing_device_id                     91      91
+TOTAL                               1000    1000
+records failing more than one rule: 123
+valid records whose temperature arrived as a quoted string (accepted, cast): 111

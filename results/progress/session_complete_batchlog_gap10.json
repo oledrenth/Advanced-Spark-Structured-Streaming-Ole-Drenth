@@ -1,0 +1,93 @@
+{
+  "summary": {
+    "session_complete_batchlog_gap10": [
+      {
+        "batchId": 0,
+        "numInputRows": 1000,
+        "watermark": "1970-01-01T00:00:00.000Z",
+        "maxEventTime": "2025-12-17T13:29:07.068Z",
+        "stateRowsTotal": 187,
+        "stateRowsUpdated": 187,
+        "numRowsDroppedByWatermark": 0,
+        "sinkRows": -1
+      }
+    ]
+  },
+  "raw_progress": {
+    "session_complete_batchlog_gap10": [
+      {
+        "id": "44863aae-a856-4a19-a79e-e2d36c6269f2",
+        "runId": "5ef25948-82f7-4ccc-baf5-00dee8dcc7e6",
+        "name": "session_complete_batchlog_gap10",
+        "timestamp": "2026-12-18T09:47:47.211Z",
+        "batchId": 0,
+        "numInputRows": 1000,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 377.64350453172204,
+        "durationMs": {
+          "addBatch": 2170,
+          "commitOffsets": 28,
+          "getBatch": 4,
+          "latestOffset": 9,
+          "queryPlanning": 394,
+          "triggerExecution": 2647,
+          "walCommit": 25
+        },
+        "eventTime": {
+          "avg": "2025-12-17T12:26:50.307Z",
+          "max": "2025-12-17T13:29:07.068Z",
+          "min": "2025-12-17T11:29:07.065Z",
+          "watermark": "1970-01-01T00:00:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "defaultName",
+            "numRowsTotal": 187,
+            "numRowsUpdated": 187,
+            "allUpdatesTimeMs": 83,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 0,
+            "commitTimeMs": 73,
+            "memoryUsedBytes": 72088,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 0,
+            "numStateStoreInstances": 0,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 0,
+              "loadedMapCacheMissCount": 0,
+              "stateOnCurrentVersionSizeBytes": 71800
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "KafkaV2[Subscribe[events_raw]]",
+            "startOffset": null,
+            "endOffset": {
+              "events_raw": {
+                "0": 1000
+              }
+            },
+            "latestOffset": {
+              "events_raw": {
+                "0": 1000
+              }
+            },
+            "numInputRows": 1000,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 377.64350453172204,
+            "metrics": {
+              "avgOffsetsBehindLatest": "0.0",
+              "maxOffsetsBehindLatest": "0",
+              "minOffsetsBehindLatest": "0"
+            }
+          }
+        ],
+        "sink": {
+          "description": "ForeachBatchSink",
+          "numOutputRows": -1
+        }
+      }
+    ]
+  }
+}

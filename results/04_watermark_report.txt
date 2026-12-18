@@ -1,0 +1,44 @@
+== 1. rows dropped by the watermark per run
+tumbling_update_batchlog_trickle100        batches=10  input=1000  rows_dropped_by_watermark=195   final_watermark=2025-12-17T13:19:07.068Z
+tumbling_update_batchlog_trickle20         batches=50  input=1000  rows_dropped_by_watermark=246   final_watermark=2025-12-17T13:19:07.068Z
+sliding_update_batchlog_trickle100         batches=10  input=1000  rows_dropped_by_watermark=990   final_watermark=2025-12-17T13:19:07.068Z
+session_complete_batchlog_trickle100       batches=10  input=1000  rows_dropped_by_watermark=199   final_watermark=2025-12-17T13:19:07.068Z
+tumbling_update_batchlog_trickle100_nowm   batches=10  input=1000  rows_dropped_by_watermark=0     final_watermark=None
+tumbling_update_console                    batches=2   input=1000  rows_dropped_by_watermark=0     final_watermark=2025-12-17T13:19:07.068Z
+sliding_update_batchlog                    batches=2   input=1000  rows_dropped_by_watermark=0     final_watermark=2025-12-17T13:19:07.068Z
+session_append_batchlog                    batches=2   input=1000  rows_dropped_by_watermark=0     final_watermark=2025-12-17T13:19:07.068Z
+
+== 2. tumbling trickle100 per batch (100 Kafka records per micro-batch)
+  batch  0: in=100  watermark=1970-01-01T00:00:00.000Z max_event_time=2025-12-17T13:22:07.063Z dropped=0 state_rows=33
+  batch  1: in=100  watermark=2025-12-17T13:12:07.063Z max_event_time=2025-12-17T13:29:07.064Z dropped=0 state_rows=9
+  batch  2: in=100  watermark=2025-12-17T13:19:07.064Z max_event_time=2025-12-17T13:29:07.065Z dropped=25 state_rows=9
+  batch  3: in=100  watermark=2025-12-17T13:19:07.065Z max_event_time=2025-12-17T13:29:07.065Z dropped=26 state_rows=10
+  batch  4: in=100  watermark=2025-12-17T13:19:07.065Z max_event_time=2025-12-17T13:29:07.066Z dropped=21 state_rows=13
+  batch  5: in=100  watermark=2025-12-17T13:19:07.066Z max_event_time=2025-12-17T13:28:07.067Z dropped=31 state_rows=16
+  batch  6: in=100  watermark=2025-12-17T13:19:07.066Z max_event_time=2025-12-17T13:22:07.067Z dropped=17 state_rows=22
+  batch  7: in=100  watermark=2025-12-17T13:19:07.066Z max_event_time=2025-12-17T13:29:07.068Z dropped=20 state_rows=26
+  batch  8: in=100  watermark=2025-12-17T13:19:07.068Z max_event_time=2025-12-17T13:28:07.068Z dropped=23 state_rows=30
+  batch  9: in=100  watermark=2025-12-17T13:19:07.068Z max_event_time=2025-12-17T13:28:07.069Z dropped=32 state_rows=31
+
+== 3. model check: current vs previous batch's watermark as the late-row threshold
+tumbling_update_batchlog_trickle100: observed total 195
+   model 'current batch watermark'  total 222  per-batch identical: False
+   model 'previous batch watermark' total 195  per-batch identical: True
+   observed [0, 0, 25, 26, 21, 31, 17, 20, 23, 32]
+   current  [0, 25, 27, 26, 21, 31, 17, 20, 23, 32]
+   previous [0, 0, 25, 26, 21, 31, 17, 20, 23, 32]
+tumbling_update_batchlog_trickle20: observed total 246
+   model 'current batch watermark'  total 253  per-batch identical: False
+   model 'previous batch watermark' total 246  per-batch identical: True
+sliding_update_batchlog_trickle100: observed total 990
+   model 'current batch watermark'  total 1128 per-batch identical: False
+   model 'previous batch watermark' total 990  per-batch identical: True
+   observed [0, 0, 127, 130, 105, 155, 92, 100, 118, 163]
+   current  [0, 123, 142, 130, 105, 155, 92, 100, 118, 163]
+   previous [0, 0, 127, 130, 105, 155, 92, 100, 118, 163]
+
+== 4. concrete events from the tumbling trickle100 run (late-row threshold = previous batch's watermark)
+  [dropped] offset 200 sensor-39 event_time=2025-12-17 11:46:07.064578 window [11:45:00..11:50:00) batch 2, max event time seen before=2025-12-17 13:29:07.064142, threshold=2025-12-17 13:12:07.063000, row for this window emitted in batch 2: False
+  [dropped] offset 202 sensor-39 event_time=2025-12-17 12:04:07.064591 window [12:00:00..12:05:00) batch 2, max event time seen before=2025-12-17 13:29:07.064142, threshold=2025-12-17 13:12:07.063000, row for this window emitted in batch 2: False
+  [late_but_accepted] offset 212 sensor-44 event_time=2025-12-17 13:14:07.064649 window [13:10:00..13:15:00) batch 2, max event time seen before=2025-12-17 13:29:07.064142, threshold=2025-12-17 13:12:07.063000, row for this window emitted in batch 2: True
+  [late_but_accepted] offset 225 sensor-25 event_time=2025-12-17 13:14:07.064734 window [13:10:00..13:15:00) batch 2, max event time seen before=2025-12-17 13:29:07.064142, threshold=2025-12-17 13:12:07.063000, row for this window emitted in batch 2: True

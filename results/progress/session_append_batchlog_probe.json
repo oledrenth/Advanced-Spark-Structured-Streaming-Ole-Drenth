@@ -1,0 +1,769 @@
+{
+  "summary": {
+    "session_append_batchlog_probe": [
+      {
+        "batchId": 0,
+        "numInputRows": 0,
+        "watermark": "1970-01-01T00:00:00.000Z",
+        "maxEventTime": null,
+        "stateRowsTotal": 0,
+        "stateRowsUpdated": 0,
+        "numRowsDroppedByWatermark": 0,
+        "sinkRows": -1
+      },
+      {
+        "batchId": 1,
+        "numInputRows": 10,
+        "watermark": "1970-01-01T00:00:00.000Z",
+        "maxEventTime": "2025-12-17T10:07:00.000Z",
+        "stateRowsTotal": 5,
+        "stateRowsUpdated": 5,
+        "numRowsDroppedByWatermark": 0,
+        "sinkRows": -1
+      },
+      {
+        "batchId": 2,
+        "numInputRows": 0,
+        "watermark": "2025-12-17T09:57:00.000Z",
+        "maxEventTime": null,
+        "stateRowsTotal": 5,
+        "stateRowsUpdated": 0,
+        "numRowsDroppedByWatermark": 0,
+        "sinkRows": -1
+      },
+      {
+        "batchId": 3,
+        "numInputRows": 1,
+        "watermark": "2025-12-17T09:57:00.000Z",
+        "maxEventTime": "2025-12-17T10:30:00.000Z",
+        "stateRowsTotal": 6,
+        "stateRowsUpdated": 3,
+        "numRowsDroppedByWatermark": 0,
+        "sinkRows": -1
+      },
+      {
+        "batchId": 4,
+        "numInputRows": 0,
+        "watermark": "2025-12-17T10:20:00.000Z",
+        "maxEventTime": null,
+        "stateRowsTotal": 1,
+        "stateRowsUpdated": 0,
+        "numRowsDroppedByWatermark": 0,
+        "sinkRows": -1
+      },
+      {
+        "batchId": 5,
+        "numInputRows": 3,
+        "watermark": "2025-12-17T10:20:00.000Z",
+        "maxEventTime": "2025-12-17T10:21:00.000Z",
+        "stateRowsTotal": 2,
+        "stateRowsUpdated": 2,
+        "numRowsDroppedByWatermark": 2,
+        "sinkRows": -1
+      },
+      {
+        "batchId": 6,
+        "numInputRows": 1,
+        "watermark": "2025-12-17T10:20:00.000Z",
+        "maxEventTime": "2025-12-17T11:00:00.000Z",
+        "stateRowsTotal": 3,
+        "stateRowsUpdated": 3,
+        "numRowsDroppedByWatermark": 0,
+        "sinkRows": -1
+      },
+      {
+        "batchId": 7,
+        "numInputRows": 0,
+        "watermark": "2025-12-17T10:50:00.000Z",
+        "maxEventTime": null,
+        "stateRowsTotal": 1,
+        "stateRowsUpdated": 0,
+        "numRowsDroppedByWatermark": 0,
+        "sinkRows": -1
+      },
+      {
+        "batchId": 8,
+        "numInputRows": 0,
+        "watermark": "2025-12-17T10:50:00.000Z",
+        "maxEventTime": null,
+        "stateRowsTotal": 1,
+        "stateRowsUpdated": 0,
+        "numRowsDroppedByWatermark": 0,
+        "sinkRows": -1
+      }
+    ]
+  },
+  "raw_progress": {
+    "session_append_batchlog_probe": [
+      {
+        "id": "ee1b521a-0518-4667-9b5d-a3beddae40ad",
+        "runId": "5a10bf6c-bf01-48b7-b210-1d2a6df7dead",
+        "name": "session_append_batchlog_probe",
+        "timestamp": "2026-12-18T09:53:40.595Z",
+        "batchId": 0,
+        "numInputRows": 0,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.0,
+        "durationMs": {
+          "addBatch": 1686,
+          "commitOffsets": 24,
+          "getBatch": 10,
+          "latestOffset": 388,
+          "queryPlanning": 396,
+          "triggerExecution": 2546,
+          "walCommit": 25
+        },
+        "eventTime": {
+          "watermark": "1970-01-01T00:00:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "defaultName",
+            "numRowsTotal": 0,
+            "numRowsUpdated": 0,
+            "allUpdatesTimeMs": 0,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 149,
+            "commitTimeMs": 80,
+            "memoryUsedBytes": 1600,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 2,
+            "numStateStoreInstances": 2,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 0,
+              "loadedMapCacheMissCount": 0,
+              "stateOnCurrentVersionSizeBytes": 1312
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "KafkaV2[Subscribe[events_probe]]",
+            "startOffset": null,
+            "endOffset": {
+              "events_probe": {
+                "0": 0
+              }
+            },
+            "latestOffset": {
+              "events_probe": {
+                "0": 0
+              }
+            },
+            "numInputRows": 0,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.0,
+            "metrics": {
+              "avgOffsetsBehindLatest": "0.0",
+              "maxOffsetsBehindLatest": "0",
+              "minOffsetsBehindLatest": "0"
+            }
+          }
+        ],
+        "sink": {
+          "description": "ForeachBatchSink",
+          "numOutputRows": -1
+        }
+      },
+      {
+        "id": "ee1b521a-0518-4667-9b5d-a3beddae40ad",
+        "runId": "5a10bf6c-bf01-48b7-b210-1d2a6df7dead",
+        "name": "session_append_batchlog_probe",
+        "timestamp": "2026-12-18T09:53:48.001Z",
+        "batchId": 1,
+        "numInputRows": 10,
+        "inputRowsPerSecond": 5.0,
+        "processedRowsPerSecond": 6.222775357809583,
+        "durationMs": {
+          "addBatch": 1452,
+          "commitOffsets": 31,
+          "getBatch": 0,
+          "latestOffset": 7,
+          "queryPlanning": 84,
+          "triggerExecution": 1607,
+          "walCommit": 29
+        },
+        "eventTime": {
+          "avg": "2025-12-17T10:03:19.999Z",
+          "max": "2025-12-17T10:07:00.000Z",
+          "min": "2025-12-17T10:00:00.000Z",
+          "watermark": "1970-01-01T00:00:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "defaultName",
+            "numRowsTotal": 5,
+            "numRowsUpdated": 5,
+            "allUpdatesTimeMs": 41,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 20,
+            "commitTimeMs": 46,
+            "memoryUsedBytes": 5280,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 2,
+            "numStateStoreInstances": 2,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 4,
+              "loadedMapCacheMissCount": 0,
+              "stateOnCurrentVersionSizeBytes": 3904
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "KafkaV2[Subscribe[events_probe]]",
+            "startOffset": {
+              "events_probe": {
+                "0": 0
+              }
+            },
+            "endOffset": {
+              "events_probe": {
+                "0": 10
+              }
+            },
+            "latestOffset": {
+              "events_probe": {
+                "0": 10
+              }
+            },
+            "numInputRows": 10,
+            "inputRowsPerSecond": 5.0,
+            "processedRowsPerSecond": 6.222775357809583,
+            "metrics": {
+              "avgOffsetsBehindLatest": "0.0",
+              "maxOffsetsBehindLatest": "0",
+              "minOffsetsBehindLatest": "0"
+            }
+          }
+        ],
+        "sink": {
+          "description": "ForeachBatchSink",
+          "numOutputRows": -1
+        }
+      },
+      {
+        "id": "ee1b521a-0518-4667-9b5d-a3beddae40ad",
+        "runId": "5a10bf6c-bf01-48b7-b210-1d2a6df7dead",
+        "name": "session_append_batchlog_probe",
+        "timestamp": "2026-12-18T09:53:50.002Z",
+        "batchId": 2,
+        "numInputRows": 0,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.0,
+        "durationMs": {
+          "addBatch": 212,
+          "commitOffsets": 18,
+          "getBatch": 0,
+          "latestOffset": 8,
+          "queryPlanning": 28,
+          "triggerExecution": 299,
+          "walCommit": 26
+        },
+        "eventTime": {
+          "watermark": "2025-12-17T09:57:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "defaultName",
+            "numRowsTotal": 5,
+            "numRowsUpdated": 0,
+            "allUpdatesTimeMs": 0,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 42,
+            "commitTimeMs": 38,
+            "memoryUsedBytes": 6376,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 2,
+            "numStateStoreInstances": 2,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 8,
+              "loadedMapCacheMissCount": 0,
+              "stateOnCurrentVersionSizeBytes": 3952
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "KafkaV2[Subscribe[events_probe]]",
+            "startOffset": {
+              "events_probe": {
+                "0": 10
+              }
+            },
+            "endOffset": {
+              "events_probe": {
+                "0": 10
+              }
+            },
+            "latestOffset": {
+              "events_probe": {
+                "0": 10
+              }
+            },
+            "numInputRows": 0,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.0,
+            "metrics": {
+              "avgOffsetsBehindLatest": "0.0",
+              "maxOffsetsBehindLatest": "0",
+              "minOffsetsBehindLatest": "0"
+            }
+          }
+        ],
+        "sink": {
+          "description": "ForeachBatchSink",
+          "numOutputRows": -1
+        }
+      },
+      {
+        "id": "ee1b521a-0518-4667-9b5d-a3beddae40ad",
+        "runId": "5a10bf6c-bf01-48b7-b210-1d2a6df7dead",
+        "name": "session_append_batchlog_probe",
+        "timestamp": "2026-12-18T09:53:58.005Z",
+        "batchId": 3,
+        "numInputRows": 1,
+        "inputRowsPerSecond": 0.499001996007984,
+        "processedRowsPerSecond": 1.1862396204033214,
+        "durationMs": {
+          "addBatch": 739,
+          "commitOffsets": 18,
+          "getBatch": 0,
+          "latestOffset": 8,
+          "queryPlanning": 47,
+          "triggerExecution": 843,
+          "walCommit": 28
+        },
+        "eventTime": {
+          "avg": "2025-12-17T10:30:00.000Z",
+          "max": "2025-12-17T10:30:00.000Z",
+          "min": "2025-12-17T10:30:00.000Z",
+          "watermark": "2025-12-17T09:57:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "defaultName",
+            "numRowsTotal": 6,
+            "numRowsUpdated": 3,
+            "allUpdatesTimeMs": 7,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 5,
+            "commitTimeMs": 41,
+            "memoryUsedBytes": 7032,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 2,
+            "numStateStoreInstances": 2,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 12,
+              "loadedMapCacheMissCount": 0,
+              "stateOnCurrentVersionSizeBytes": 4240
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "KafkaV2[Subscribe[events_probe]]",
+            "startOffset": {
+              "events_probe": {
+                "0": 10
+              }
+            },
+            "endOffset": {
+              "events_probe": {
+                "0": 11
+              }
+            },
+            "latestOffset": {
+              "events_probe": {
+                "0": 11
+              }
+            },
+            "numInputRows": 1,
+            "inputRowsPerSecond": 0.499001996007984,
+            "processedRowsPerSecond": 1.1862396204033214,
+            "metrics": {
+              "avgOffsetsBehindLatest": "0.0",
+              "maxOffsetsBehindLatest": "0",
+              "minOffsetsBehindLatest": "0"
+            }
+          }
+        ],
+        "sink": {
+          "description": "ForeachBatchSink",
+          "numOutputRows": -1
+        }
+      },
+      {
+        "id": "ee1b521a-0518-4667-9b5d-a3beddae40ad",
+        "runId": "5a10bf6c-bf01-48b7-b210-1d2a6df7dead",
+        "name": "session_append_batchlog_probe",
+        "timestamp": "2026-12-18T09:54:00.003Z",
+        "batchId": 4,
+        "numInputRows": 0,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.0,
+        "durationMs": {
+          "addBatch": 143,
+          "commitOffsets": 18,
+          "getBatch": 0,
+          "latestOffset": 8,
+          "queryPlanning": 23,
+          "triggerExecution": 223,
+          "walCommit": 29
+        },
+        "eventTime": {
+          "watermark": "2025-12-17T10:20:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "defaultName",
+            "numRowsTotal": 1,
+            "numRowsUpdated": 0,
+            "allUpdatesTimeMs": 0,
+            "numRowsRemoved": 5,
+            "allRemovalsTimeMs": 23,
+            "commitTimeMs": 30,
+            "memoryUsedBytes": 6152,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 2,
+            "numStateStoreInstances": 2,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 16,
+              "loadedMapCacheMissCount": 0,
+              "stateOnCurrentVersionSizeBytes": 2192
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "KafkaV2[Subscribe[events_probe]]",
+            "startOffset": {
+              "events_probe": {
+                "0": 11
+              }
+            },
+            "endOffset": {
+              "events_probe": {
+                "0": 11
+              }
+            },
+            "latestOffset": {
+              "events_probe": {
+                "0": 11
+              }
+            },
+            "numInputRows": 0,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.0,
+            "metrics": {
+              "avgOffsetsBehindLatest": "0.0",
+              "maxOffsetsBehindLatest": "0",
+              "minOffsetsBehindLatest": "0"
+            }
+          }
+        ],
+        "sink": {
+          "description": "ForeachBatchSink",
+          "numOutputRows": -1
+        }
+      },
+      {
+        "id": "ee1b521a-0518-4667-9b5d-a3beddae40ad",
+        "runId": "5a10bf6c-bf01-48b7-b210-1d2a6df7dead",
+        "name": "session_append_batchlog_probe",
+        "timestamp": "2026-12-18T09:54:10.002Z",
+        "batchId": 5,
+        "numInputRows": 3,
+        "inputRowsPerSecond": 1.4992503748125938,
+        "processedRowsPerSecond": 3.694581280788177,
+        "durationMs": {
+          "addBatch": 716,
+          "commitOffsets": 15,
+          "getBatch": 0,
+          "latestOffset": 10,
+          "queryPlanning": 43,
+          "triggerExecution": 812,
+          "walCommit": 25
+        },
+        "eventTime": {
+          "avg": "2025-12-17T10:13:00.000Z",
+          "max": "2025-12-17T10:21:00.000Z",
+          "min": "2025-12-17T10:04:00.000Z",
+          "watermark": "2025-12-17T10:20:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "defaultName",
+            "numRowsTotal": 2,
+            "numRowsUpdated": 2,
+            "allUpdatesTimeMs": 7,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 4,
+            "commitTimeMs": 35,
+            "memoryUsedBytes": 4400,
+            "numRowsDroppedByWatermark": 2,
+            "numShufflePartitions": 2,
+            "numStateStoreInstances": 2,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 20,
+              "loadedMapCacheMissCount": 0,
+              "stateOnCurrentVersionSizeBytes": 2328
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "KafkaV2[Subscribe[events_probe]]",
+            "startOffset": {
+              "events_probe": {
+                "0": 11
+              }
+            },
+            "endOffset": {
+              "events_probe": {
+                "0": 14
+              }
+            },
+            "latestOffset": {
+              "events_probe": {
+                "0": 14
+              }
+            },
+            "numInputRows": 3,
+            "inputRowsPerSecond": 1.4992503748125938,
+            "processedRowsPerSecond": 3.694581280788177,
+            "metrics": {
+              "avgOffsetsBehindLatest": "0.0",
+              "maxOffsetsBehindLatest": "0",
+              "minOffsetsBehindLatest": "0"
+            }
+          }
+        ],
+        "sink": {
+          "description": "ForeachBatchSink",
+          "numOutputRows": -1
+        }
+      },
+      {
+        "id": "ee1b521a-0518-4667-9b5d-a3beddae40ad",
+        "runId": "5a10bf6c-bf01-48b7-b210-1d2a6df7dead",
+        "name": "session_append_batchlog_probe",
+        "timestamp": "2026-12-18T09:54:20.001Z",
+        "batchId": 6,
+        "numInputRows": 1,
+        "inputRowsPerSecond": 0.5,
+        "processedRowsPerSecond": 1.2453300124533,
+        "durationMs": {
+          "addBatch": 706,
+          "commitOffsets": 32,
+          "getBatch": 0,
+          "latestOffset": 3,
+          "queryPlanning": 41,
+          "triggerExecution": 803,
+          "walCommit": 19
+        },
+        "eventTime": {
+          "avg": "2025-12-17T11:00:00.000Z",
+          "max": "2025-12-17T11:00:00.000Z",
+          "min": "2025-12-17T11:00:00.000Z",
+          "watermark": "2025-12-17T10:20:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "defaultName",
+            "numRowsTotal": 3,
+            "numRowsUpdated": 3,
+            "allUpdatesTimeMs": 7,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 4,
+            "commitTimeMs": 34,
+            "memoryUsedBytes": 4744,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 2,
+            "numStateStoreInstances": 2,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 24,
+              "loadedMapCacheMissCount": 0,
+              "stateOnCurrentVersionSizeBytes": 2632
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "KafkaV2[Subscribe[events_probe]]",
+            "startOffset": {
+              "events_probe": {
+                "0": 14
+              }
+            },
+            "endOffset": {
+              "events_probe": {
+                "0": 15
+              }
+            },
+            "latestOffset": {
+              "events_probe": {
+                "0": 15
+              }
+            },
+            "numInputRows": 1,
+            "inputRowsPerSecond": 0.5,
+            "processedRowsPerSecond": 1.2453300124533,
+            "metrics": {
+              "avgOffsetsBehindLatest": "0.0",
+              "maxOffsetsBehindLatest": "0",
+              "minOffsetsBehindLatest": "0"
+            }
+          }
+        ],
+        "sink": {
+          "description": "ForeachBatchSink",
+          "numOutputRows": -1
+        }
+      },
+      {
+        "id": "ee1b521a-0518-4667-9b5d-a3beddae40ad",
+        "runId": "5a10bf6c-bf01-48b7-b210-1d2a6df7dead",
+        "name": "session_append_batchlog_probe",
+        "timestamp": "2026-12-18T09:54:22.003Z",
+        "batchId": 7,
+        "numInputRows": 0,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.0,
+        "durationMs": {
+          "addBatch": 136,
+          "commitOffsets": 16,
+          "getBatch": 0,
+          "latestOffset": 4,
+          "queryPlanning": 17,
+          "triggerExecution": 196,
+          "walCommit": 20
+        },
+        "eventTime": {
+          "watermark": "2025-12-17T10:50:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "defaultName",
+            "numRowsTotal": 1,
+            "numRowsUpdated": 0,
+            "allUpdatesTimeMs": 0,
+            "numRowsRemoved": 2,
+            "allRemovalsTimeMs": 15,
+            "commitTimeMs": 38,
+            "memoryUsedBytes": 4440,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 2,
+            "numStateStoreInstances": 2,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 28,
+              "loadedMapCacheMissCount": 0,
+              "stateOnCurrentVersionSizeBytes": 2088
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "KafkaV2[Subscribe[events_probe]]",
+            "startOffset": {
+              "events_probe": {
+                "0": 15
+              }
+            },
+            "endOffset": {
+              "events_probe": {
+                "0": 15
+              }
+            },
+            "latestOffset": {
+              "events_probe": {
+                "0": 15
+              }
+            },
+            "numInputRows": 0,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.0,
+            "metrics": {
+              "avgOffsetsBehindLatest": "0.0",
+              "maxOffsetsBehindLatest": "0",
+              "minOffsetsBehindLatest": "0"
+            }
+          }
+        ],
+        "sink": {
+          "description": "ForeachBatchSink",
+          "numOutputRows": -1
+        }
+      },
+      {
+        "id": "ee1b521a-0518-4667-9b5d-a3beddae40ad",
+        "runId": "5a10bf6c-bf01-48b7-b210-1d2a6df7dead",
+        "name": "session_append_batchlog_probe",
+        "timestamp": "2026-12-18T09:54:34.000Z",
+        "batchId": 8,
+        "numInputRows": 0,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.0,
+        "durationMs": {
+          "latestOffset": 6,
+          "triggerExecution": 6
+        },
+        "eventTime": {
+          "watermark": "2025-12-17T10:50:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "defaultName",
+            "numRowsTotal": 1,
+            "numRowsUpdated": 0,
+            "allUpdatesTimeMs": 0,
+            "numRowsRemoved": 2,
+            "allRemovalsTimeMs": 15,
+            "commitTimeMs": 38,
+            "memoryUsedBytes": 4440,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 2,
+            "numStateStoreInstances": 2,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 28,
+              "loadedMapCacheMissCount": 0,
+              "stateOnCurrentVersionSizeBytes": 2088
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "KafkaV2[Subscribe[events_probe]]",
+            "startOffset": {
+              "events_probe": {
+                "0": 15
+              }
+            },
+            "endOffset": {
+              "events_probe": {
+                "0": 15
+              }
+            },
+            "latestOffset": {
+              "events_probe": {
+                "0": 15
+              }
+            },
+            "numInputRows": 0,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.0,
+            "metrics": {
+              "avgOffsetsBehindLatest": "0.0",
+              "maxOffsetsBehindLatest": "0",
+              "minOffsetsBehindLatest": "0"
+            }
+          }
+        ],
+        "sink": {
+          "description": "ForeachBatchSink",
+          "numOutputRows": -1
+        }
+      }
+    ]
+  }
+}

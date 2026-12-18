@@ -1,0 +1,10 @@
+{"device_id": "sensor-901", "event_time": "2025-12-17T10:00:00", "temperature": 20.0, "country": "FR"}
+{"device_id": "sensor-901", "event_time": "2025-12-17T10:04:59.999999", "temperature": 21.0, "country": "FR"}
+{"device_id": "sensor-901", "event_time": "2025-12-17T10:05:00", "temperature": 22.0, "country": "FR"}
+{"device_id": "sensor-902", "event_time": "2025-12-17T10:02:30", "temperature": 18.5, "country": "DE"}
+THIS_IS_NOT_JSON
+{"device_id": "sensor-903", "event_time": "2025-12-17T10:00:00", "temperature": 15.0, "country": "US"}
+{"device_id": "sensor-903", "event_time": "2025-12-17T10:01:30", "temperature": 15.5, "country": "US"}
+{"device_id": "sensor-903", "event_time": "2025-12-17T10:03:00", "temperature": 16.0, "country": "US"}
+{"device_id": "sensor-903", "event_time": "2025-12-17T10:06:00", "temperature": 16.5, "country": "US"}
+{"device_id": "sensor-903", "event_time": "2025-12-17T10:07:00", "temperature": 17.0, "country": "US"}

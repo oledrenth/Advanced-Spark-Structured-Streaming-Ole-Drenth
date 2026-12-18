@@ -1,0 +1,2 @@
+v1
+{"path":"file:///app/results/sinks/tumbling_append_parquet/part-00000-3d555ce5-dbb0-4c7e-b9ec-10a9f829a601-c000.snappy.parquet","size":852,"isDir":false,"modificationTime":1797587167384,"blockReplication":1,"blockSize":33554432,"action":"add"}

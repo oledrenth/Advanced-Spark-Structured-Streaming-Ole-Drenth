@@ -1,0 +1,149 @@
+$ ./scripts/spark.sh --query tumbling --mode update --sink batchlog --fresh --max-offsets-per-trigger 20 --tag trickle20
+[app] Spark 3.5.3 master=local[2] query=tumbling_update_batchlog_trickle20 topic=events_raw watermark=10 minutes window=5 minutes slide=1 minute gap=2 minutes mode=update sink=batchlog trigger=availableNow
+[app] started: ['tumbling_update_batchlog_trickle20']
+----- tumbling_update_batchlog_trickle20 | batch 0 | update | 4 rows -----
+  sensor-13  [2025-12-17 12:25:00.000000 .. 2025-12-17 12:30:00.000000)  events=1   avg_temp=20.83
+  sensor-4   [2025-12-17 11:40:00.000000 .. 2025-12-17 11:45:00.000000)  events=1   avg_temp=24.0
+  sensor-42  [2025-12-17 13:10:00.000000 .. 2025-12-17 13:15:00.000000)  events=1   avg_temp=37.72
+  sensor-42  [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=37.53
+----- tumbling_update_batchlog_trickle20 | batch 1 | update | 8 rows -----
+  sensor-25  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=17.21
+  sensor-28  [2025-12-17 11:45:00.000000 .. 2025-12-17 11:50:00.000000)  events=1   avg_temp=25.1
+  sensor-36  [2025-12-17 11:55:00.000000 .. 2025-12-17 12:00:00.000000)  events=1   avg_temp=3.93
+  sensor-38  [2025-12-17 13:00:00.000000 .. 2025-12-17 13:05:00.000000)  events=1   avg_temp=-6.5
+  sensor-4   [2025-12-17 13:00:00.000000 .. 2025-12-17 13:05:00.000000)  events=1   avg_temp=35.9
+  sensor-46  [2025-12-17 12:55:00.000000 .. 2025-12-17 13:00:00.000000)  events=1   avg_temp=29.63
+  sensor-6   [2025-12-17 12:45:00.000000 .. 2025-12-17 12:50:00.000000)  events=1   avg_temp=9.42
+  sensor-9   [2025-12-17 12:00:00.000000 .. 2025-12-17 12:05:00.000000)  events=1   avg_temp=39.35
+----- tumbling_update_batchlog_trickle20 | batch 2 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 3 | update | 1 rows -----
+  sensor-21  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=26.99
+----- tumbling_update_batchlog_trickle20 | batch 4 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 5 | update | 1 rows -----
+  sensor-23  [2025-12-17 13:10:00.000000 .. 2025-12-17 13:15:00.000000)  events=1   avg_temp=39.15
+----- tumbling_update_batchlog_trickle20 | batch 6 | update | 2 rows -----
+  sensor-17  [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=38.06
+  sensor-29  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=2.32
+----- tumbling_update_batchlog_trickle20 | batch 7 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 8 | update | 1 rows -----
+  sensor-13  [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=36.0
+----- tumbling_update_batchlog_trickle20 | batch 9 | update | 1 rows -----
+  sensor-44  [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=-7.56
+----- tumbling_update_batchlog_trickle20 | batch 10 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 11 | update | 1 rows -----
+  sensor-8   [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=42.11
+----- tumbling_update_batchlog_trickle20 | batch 12 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 13 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 14 | update | 1 rows -----
+  sensor-10  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=25.11
+----- tumbling_update_batchlog_trickle20 | batch 15 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 16 | update | 1 rows -----
+  sensor-46  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=23.59
+----- tumbling_update_batchlog_trickle20 | batch 17 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 18 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 19 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 20 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 21 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 22 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 23 | update | 3 rows -----
+  sensor-16  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=53.31
+  sensor-17  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=15.28
+  sensor-2   [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=-7.29
+----- tumbling_update_batchlog_trickle20 | batch 24 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 25 | update | 2 rows -----
+  sensor-16  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=2   avg_temp=41.47
+  sensor-44  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=-8.01
+----- tumbling_update_batchlog_trickle20 | batch 26 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 27 | update | 1 rows -----
+  sensor-25  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=2   avg_temp=22.93
+----- tumbling_update_batchlog_trickle20 | batch 28 | update | 1 rows -----
+  sensor-47  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=25.6
+----- tumbling_update_batchlog_trickle20 | batch 29 | update | 1 rows -----
+  sensor-11  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=39.26
+----- tumbling_update_batchlog_trickle20 | batch 30 | update | 1 rows -----
+  sensor-3   [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=13.28
+----- tumbling_update_batchlog_trickle20 | batch 31 | update | 2 rows -----
+  sensor-11  [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=8.65
+  sensor-45  [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=-7.94
+----- tumbling_update_batchlog_trickle20 | batch 32 | update | 1 rows -----
+  sensor-27  [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=45.59
+----- tumbling_update_batchlog_trickle20 | batch 33 | update | 1 rows -----
+  sensor-43  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=58.43
+----- tumbling_update_batchlog_trickle20 | batch 34 | update | 1 rows -----
+  sensor-18  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=10.3
+----- tumbling_update_batchlog_trickle20 | batch 35 | update | 1 rows -----
+  sensor-34  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=9.78
+----- tumbling_update_batchlog_trickle20 | batch 36 | update | 2 rows -----
+  sensor-22  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=26.35
+  sensor-24  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=-6.13
+----- tumbling_update_batchlog_trickle20 | batch 37 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 38 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 39 | update | 1 rows -----
+  sensor-11  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=47.85
+----- tumbling_update_batchlog_trickle20 | batch 40 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 41 | update | 1 rows -----
+  sensor-40  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=34.62
+----- tumbling_update_batchlog_trickle20 | batch 42 | update | 1 rows -----
+  sensor-26  [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=23.43
+----- tumbling_update_batchlog_trickle20 | batch 43 | update | 2 rows -----
+  sensor-19  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=39.7
+  sensor-50  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=15.75
+----- tumbling_update_batchlog_trickle20 | batch 44 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 45 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 46 | update | 1 rows -----
+  sensor-34  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=15.33
+----- tumbling_update_batchlog_trickle20 | batch 47 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 48 | update | 0 rows -----
+----- tumbling_update_batchlog_trickle20 | batch 49 | update | 0 rows -----
+[progress] tumbling_update_batchlog_trickle20
+   batch   0: in=20   watermark=1970-01-01T00:00:00.000Z max=2025-12-17T13:17:07.063Z state=4 dropped_by_watermark=0 sink_rows=-1
+   batch   1: in=20   watermark=2025-12-17T13:07:07.063Z max=2025-12-17T13:20:07.063Z state=3 dropped_by_watermark=0 sink_rows=-1
+   batch   2: in=20   watermark=2025-12-17T13:10:07.063Z max=2025-12-17T12:50:07.063Z state=3 dropped_by_watermark=8 sink_rows=-1
+   batch   3: in=20   watermark=2025-12-17T13:10:07.063Z max=2025-12-17T13:22:07.063Z state=4 dropped_by_watermark=9 sink_rows=-1
+   batch   4: in=20   watermark=2025-12-17T13:12:07.063Z max=2025-12-17T12:20:07.063Z state=4 dropped_by_watermark=4 sink_rows=-1
+   batch   5: in=20   watermark=2025-12-17T13:12:07.063Z max=2025-12-17T13:11:07.064Z state=5 dropped_by_watermark=1 sink_rows=-1
+   batch   6: in=20   watermark=2025-12-17T13:12:07.063Z max=2025-12-17T13:29:07.064Z state=7 dropped_by_watermark=6 sink_rows=-1
+   batch   7: in=20   watermark=2025-12-17T13:19:07.064Z max=2025-12-17T13:09:07.064Z state=5 dropped_by_watermark=10 sink_rows=-1
+   batch   8: in=20   watermark=2025-12-17T13:19:07.064Z max=2025-12-17T13:18:07.064Z state=6 dropped_by_watermark=4 sink_rows=-1
+   batch   9: in=20   watermark=2025-12-17T13:19:07.064Z max=2025-12-17T13:18:07.064Z state=7 dropped_by_watermark=4 sink_rows=-1
+   batch  10: in=20   watermark=2025-12-17T13:19:07.064Z max=2025-12-17T13:14:07.064Z state=7 dropped_by_watermark=6 sink_rows=-1
+   batch  11: in=20   watermark=2025-12-17T13:19:07.064Z max=2025-12-17T13:16:07.064Z state=8 dropped_by_watermark=6 sink_rows=-1
+   batch  12: in=20   watermark=2025-12-17T13:19:07.064Z max=2025-12-17T13:01:07.064Z state=8 dropped_by_watermark=5 sink_rows=-1
+   batch  13: in=20   watermark=2025-12-17T13:19:07.064Z max=2025-12-17T13:10:07.065Z state=8 dropped_by_watermark=6 sink_rows=-1
+   batch  14: in=20   watermark=2025-12-17T13:19:07.064Z max=2025-12-17T13:29:07.065Z state=9 dropped_by_watermark=5 sink_rows=-1
+   batch  15: in=20   watermark=2025-12-17T13:19:07.065Z max=2025-12-17T12:37:07.065Z state=9 dropped_by_watermark=4 sink_rows=-1
+   batch  16: in=20   watermark=2025-12-17T13:19:07.065Z max=2025-12-17T13:29:07.065Z state=10 dropped_by_watermark=6 sink_rows=-1
+   batch  17: in=20   watermark=2025-12-17T13:19:07.065Z max=2025-12-17T12:53:07.065Z state=10 dropped_by_watermark=3 sink_rows=-1
+   batch  18: in=20   watermark=2025-12-17T13:19:07.065Z max=2025-12-17T13:11:07.065Z state=10 dropped_by_watermark=4 sink_rows=-1
+   batch  19: in=20   watermark=2025-12-17T13:19:07.065Z max=2025-12-17T13:10:07.065Z state=10 dropped_by_watermark=9 sink_rows=-1
+   batch  20: in=20   watermark=2025-12-17T13:19:07.065Z max=2025-12-17T13:14:07.065Z state=10 dropped_by_watermark=5 sink_rows=-1
+   batch  21: in=20   watermark=2025-12-17T13:19:07.065Z max=2025-12-17T12:25:07.066Z state=10 dropped_by_watermark=3 sink_rows=-1
+   batch  22: in=20   watermark=2025-12-17T13:19:07.065Z max=2025-12-17T12:34:07.066Z state=10 dropped_by_watermark=4 sink_rows=-1
+   batch  23: in=20   watermark=2025-12-17T13:19:07.065Z max=2025-12-17T13:29:07.066Z state=13 dropped_by_watermark=6 sink_rows=-1
+   batch  24: in=20   watermark=2025-12-17T13:19:07.066Z max=2025-12-17T12:32:07.066Z state=13 dropped_by_watermark=3 sink_rows=-1
+   batch  25: in=20   watermark=2025-12-17T13:19:07.066Z max=2025-12-17T13:28:07.066Z state=14 dropped_by_watermark=6 sink_rows=-1
+   batch  26: in=20   watermark=2025-12-17T13:19:07.066Z max=2025-12-17T13:10:07.066Z state=14 dropped_by_watermark=9 sink_rows=-1
+   batch  27: in=20   watermark=2025-12-17T13:19:07.066Z max=2025-12-17T13:24:07.066Z state=14 dropped_by_watermark=4 sink_rows=-1
+   batch  28: in=20   watermark=2025-12-17T13:19:07.066Z max=2025-12-17T13:28:07.067Z state=15 dropped_by_watermark=4 sink_rows=-1
+   batch  29: in=20   watermark=2025-12-17T13:19:07.066Z max=2025-12-17T13:25:07.067Z state=16 dropped_by_watermark=9 sink_rows=-1
+   batch  30: in=20   watermark=2025-12-17T13:19:07.066Z max=2025-12-17T13:15:07.067Z state=17 dropped_by_watermark=2 sink_rows=-1
+   batch  31: in=20   watermark=2025-12-17T13:19:07.066Z max=2025-12-17T13:19:07.067Z state=19 dropped_by_watermark=3 sink_rows=-1
+   batch  32: in=20   watermark=2025-12-17T13:19:07.066Z max=2025-12-17T13:18:07.067Z state=20 dropped_by_watermark=6 sink_rows=-1
+   batch  33: in=20   watermark=2025-12-17T13:19:07.066Z max=2025-12-17T13:22:07.067Z state=21 dropped_by_watermark=2 sink_rows=-1
+   batch  34: in=20   watermark=2025-12-17T13:19:07.066Z max=2025-12-17T13:22:07.067Z state=22 dropped_by_watermark=4 sink_rows=-1
+   batch  35: in=20   watermark=2025-12-17T13:19:07.066Z max=2025-12-17T13:20:07.067Z state=23 dropped_by_watermark=1 sink_rows=-1
+   batch  36: in=20   watermark=2025-12-17T13:19:07.066Z max=2025-12-17T13:29:07.068Z state=25 dropped_by_watermark=2 sink_rows=-1
+   batch  37: in=20   watermark=2025-12-17T13:19:07.068Z max=2025-12-17T12:41:07.068Z state=25 dropped_by_watermark=6 sink_rows=-1
+   batch  38: in=20   watermark=2025-12-17T13:19:07.068Z max=2025-12-17T13:13:07.068Z state=25 dropped_by_watermark=7 sink_rows=-1
+   batch  39: in=20   watermark=2025-12-17T13:19:07.068Z max=2025-12-17T13:21:07.068Z state=26 dropped_by_watermark=4 sink_rows=-1
+   batch  40: in=20   watermark=2025-12-17T13:19:07.068Z max=2025-12-17T13:06:07.068Z state=26 dropped_by_watermark=7 sink_rows=-1
+   batch  41: in=20   watermark=2025-12-17T13:19:07.068Z max=2025-12-17T13:28:07.068Z state=27 dropped_by_watermark=3 sink_rows=-1
+   batch  42: in=20   watermark=2025-12-17T13:19:07.068Z max=2025-12-17T13:16:07.068Z state=28 dropped_by_watermark=6 sink_rows=-1
+   batch  43: in=20   watermark=2025-12-17T13:19:07.068Z max=2025-12-17T13:27:07.068Z state=30 dropped_by_watermark=4 sink_rows=-1
+   batch  44: in=20   watermark=2025-12-17T13:19:07.068Z max=2025-12-17T12:51:07.069Z state=30 dropped_by_watermark=3 sink_rows=-1
+   batch  45: in=20   watermark=2025-12-17T13:19:07.068Z max=2025-12-17T13:14:07.069Z state=30 dropped_by_watermark=6 sink_rows=-1
+   batch  46: in=20   watermark=2025-12-17T13:19:07.068Z max=2025-12-17T13:28:07.069Z state=31 dropped_by_watermark=7 sink_rows=-1
+   batch  47: in=20   watermark=2025-12-17T13:19:07.068Z max=2025-12-17T13:02:07.069Z state=31 dropped_by_watermark=8 sink_rows=-1
+   batch  48: in=20   watermark=2025-12-17T13:19:07.068Z max=2025-12-17T13:03:07.069Z state=31 dropped_by_watermark=8 sink_rows=-1
+   batch  49: in=20   watermark=2025-12-17T13:19:07.068Z max=2025-12-17T12:37:07.069Z state=31 dropped_by_watermark=4 sink_rows=-1
+[app] finished tumbling_update_batchlog_trickle20

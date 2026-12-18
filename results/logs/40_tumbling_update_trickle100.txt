@@ -1,0 +1,116 @@
+$ ./scripts/spark.sh --query tumbling --mode update --sink batchlog --fresh --max-offsets-per-trigger 100 --tag trickle100
+[app] Spark 3.5.3 master=local[2] query=tumbling_update_batchlog_trickle100 topic=events_raw watermark=10 minutes window=5 minutes slide=1 minute gap=2 minutes mode=update sink=batchlog trigger=availableNow
+[app] started: ['tumbling_update_batchlog_trickle100']
+----- tumbling_update_batchlog_trickle100 | batch 0 | update | 33 rows -----
+  sensor-1   [2025-12-17 12:25:00.000000 .. 2025-12-17 12:30:00.000000)  events=1   avg_temp=30.66
+  sensor-10  [2025-12-17 12:10:00.000000 .. 2025-12-17 12:15:00.000000)  events=1   avg_temp=-4.5
+  sensor-11  [2025-12-17 11:45:00.000000 .. 2025-12-17 11:50:00.000000)  events=1   avg_temp=40.53
+  sensor-12  [2025-12-17 12:20:00.000000 .. 2025-12-17 12:25:00.000000)  events=1   avg_temp=18.26
+  sensor-13  [2025-12-17 12:25:00.000000 .. 2025-12-17 12:30:00.000000)  events=1   avg_temp=20.83
+  sensor-14  [2025-12-17 12:45:00.000000 .. 2025-12-17 12:50:00.000000)  events=1   avg_temp=44.25
+  sensor-16  [2025-12-17 12:40:00.000000 .. 2025-12-17 12:45:00.000000)  events=1   avg_temp=8.42
+  sensor-21  [2025-12-17 12:10:00.000000 .. 2025-12-17 12:15:00.000000)  events=1   avg_temp=58.52
+  sensor-21  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=26.99
+  sensor-23  [2025-12-17 12:05:00.000000 .. 2025-12-17 12:10:00.000000)  events=1   avg_temp=8.87
+  sensor-23  [2025-12-17 12:55:00.000000 .. 2025-12-17 13:00:00.000000)  events=1   avg_temp=20.13
+  sensor-24  [2025-12-17 12:10:00.000000 .. 2025-12-17 12:15:00.000000)  events=1   avg_temp=54.27
+  sensor-24  [2025-12-17 12:15:00.000000 .. 2025-12-17 12:20:00.000000)  events=1   avg_temp=23.04
+  sensor-25  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=17.21
+  sensor-28  [2025-12-17 11:45:00.000000 .. 2025-12-17 11:50:00.000000)  events=2   avg_temp=26.88
+  sensor-30  [2025-12-17 11:50:00.000000 .. 2025-12-17 11:55:00.000000)  events=1   avg_temp=54.36
+  sensor-33  [2025-12-17 12:50:00.000000 .. 2025-12-17 12:55:00.000000)  events=1   avg_temp=19.57
+  sensor-36  [2025-12-17 11:55:00.000000 .. 2025-12-17 12:00:00.000000)  events=1   avg_temp=3.93
+  sensor-36  [2025-12-17 12:00:00.000000 .. 2025-12-17 12:05:00.000000)  events=1   avg_temp=5.03
+  sensor-38  [2025-12-17 13:00:00.000000 .. 2025-12-17 13:05:00.000000)  events=1   avg_temp=-6.5
+  sensor-4   [2025-12-17 11:40:00.000000 .. 2025-12-17 11:45:00.000000)  events=1   avg_temp=24.0
+  sensor-4   [2025-12-17 13:00:00.000000 .. 2025-12-17 13:05:00.000000)  events=1   avg_temp=35.9
+  sensor-42  [2025-12-17 11:35:00.000000 .. 2025-12-17 11:40:00.000000)  events=1   avg_temp=14.62
+  sensor-42  [2025-12-17 13:10:00.000000 .. 2025-12-17 13:15:00.000000)  events=1   avg_temp=37.72
+  sensor-42  [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=37.53
+  sensor-43  [2025-12-17 11:30:00.000000 .. 2025-12-17 11:35:00.000000)  events=1   avg_temp=8.36
+  sensor-45  [2025-12-17 11:45:00.000000 .. 2025-12-17 11:50:00.000000)  events=1   avg_temp=47.75
+  sensor-46  [2025-12-17 12:55:00.000000 .. 2025-12-17 13:00:00.000000)  events=1   avg_temp=29.63
+  sensor-47  [2025-12-17 12:10:00.000000 .. 2025-12-17 12:15:00.000000)  events=1   avg_temp=33.02
+  sensor-5   [2025-12-17 12:50:00.000000 .. 2025-12-17 12:55:00.000000)  events=1   avg_temp=43.82
+  sensor-6   [2025-12-17 11:45:00.000000 .. 2025-12-17 11:50:00.000000)  events=1   avg_temp=-1.74
+  sensor-6   [2025-12-17 12:45:00.000000 .. 2025-12-17 12:50:00.000000)  events=1   avg_temp=9.42
+  sensor-9   [2025-12-17 12:00:00.000000 .. 2025-12-17 12:05:00.000000)  events=1   avg_temp=39.35
+----- tumbling_update_batchlog_trickle100 | batch 1 | update | 30 rows -----
+  sensor-13  [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=36.0
+  sensor-17  [2025-12-17 12:05:00.000000 .. 2025-12-17 12:10:00.000000)  events=1   avg_temp=56.35
+  sensor-17  [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=38.06
+  sensor-18  [2025-12-17 11:30:00.000000 .. 2025-12-17 11:35:00.000000)  events=1   avg_temp=1.59
+  sensor-23  [2025-12-17 13:10:00.000000 .. 2025-12-17 13:15:00.000000)  events=1   avg_temp=39.15
+  sensor-24  [2025-12-17 12:50:00.000000 .. 2025-12-17 12:55:00.000000)  events=1   avg_temp=42.46
+  sensor-28  [2025-12-17 12:10:00.000000 .. 2025-12-17 12:15:00.000000)  events=1   avg_temp=27.36
+  sensor-29  [2025-12-17 12:25:00.000000 .. 2025-12-17 12:30:00.000000)  events=1   avg_temp=12.85
+  sensor-29  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=2.32
+  sensor-31  [2025-12-17 11:45:00.000000 .. 2025-12-17 11:50:00.000000)  events=1   avg_temp=42.81
+  sensor-31  [2025-12-17 12:40:00.000000 .. 2025-12-17 12:45:00.000000)  events=1   avg_temp=25.85
+  sensor-33  [2025-12-17 12:40:00.000000 .. 2025-12-17 12:45:00.000000)  events=1   avg_temp=-7.32
+  sensor-34  [2025-12-17 11:35:00.000000 .. 2025-12-17 11:40:00.000000)  events=1   avg_temp=54.93
+  sensor-34  [2025-12-17 13:05:00.000000 .. 2025-12-17 13:10:00.000000)  events=1   avg_temp=15.32
+  sensor-37  [2025-12-17 11:45:00.000000 .. 2025-12-17 11:50:00.000000)  events=1   avg_temp=40.84
+  sensor-37  [2025-12-17 13:05:00.000000 .. 2025-12-17 13:10:00.000000)  events=1   avg_temp=20.43
+  sensor-38  [2025-12-17 11:40:00.000000 .. 2025-12-17 11:45:00.000000)  events=1   avg_temp=-7.56
+  sensor-39  [2025-12-17 12:25:00.000000 .. 2025-12-17 12:30:00.000000)  events=1   avg_temp=40.22
+  sensor-41  [2025-12-17 12:50:00.000000 .. 2025-12-17 12:55:00.000000)  events=1   avg_temp=30.37
+  sensor-43  [2025-12-17 12:20:00.000000 .. 2025-12-17 12:25:00.000000)  events=1   avg_temp=43.5
+  sensor-44  [2025-12-17 12:55:00.000000 .. 2025-12-17 13:00:00.000000)  events=1   avg_temp=26.47
+  sensor-44  [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=-7.56
+  sensor-47  [2025-12-17 12:15:00.000000 .. 2025-12-17 12:20:00.000000)  events=1   avg_temp=19.45
+  sensor-48  [2025-12-17 12:25:00.000000 .. 2025-12-17 12:30:00.000000)  events=1   avg_temp=25.14
+  sensor-49  [2025-12-17 11:40:00.000000 .. 2025-12-17 11:45:00.000000)  events=1   avg_temp=48.35
+  sensor-5   [2025-12-17 12:00:00.000000 .. 2025-12-17 12:05:00.000000)  events=1   avg_temp=35.74
+  sensor-8   [2025-12-17 11:35:00.000000 .. 2025-12-17 11:40:00.000000)  events=1   avg_temp=37.02
+  sensor-8   [2025-12-17 11:45:00.000000 .. 2025-12-17 11:50:00.000000)  events=1   avg_temp=56.43
+  sensor-8   [2025-12-17 12:30:00.000000 .. 2025-12-17 12:35:00.000000)  events=1   avg_temp=41.13
+  sensor-9   [2025-12-17 11:30:00.000000 .. 2025-12-17 11:35:00.000000)  events=1   avg_temp=8.47
+----- tumbling_update_batchlog_trickle100 | batch 2 | update | 4 rows -----
+  sensor-10  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=25.11
+  sensor-25  [2025-12-17 13:10:00.000000 .. 2025-12-17 13:15:00.000000)  events=2   avg_temp=38.94
+  sensor-44  [2025-12-17 13:10:00.000000 .. 2025-12-17 13:15:00.000000)  events=1   avg_temp=6.94
+  sensor-8   [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=42.11
+----- tumbling_update_batchlog_trickle100 | batch 3 | update | 1 rows -----
+  sensor-46  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=23.59
+----- tumbling_update_batchlog_trickle100 | batch 4 | update | 3 rows -----
+  sensor-16  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=53.31
+  sensor-17  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=15.28
+  sensor-2   [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=-7.29
+----- tumbling_update_batchlog_trickle100 | batch 5 | update | 5 rows -----
+  sensor-11  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=39.26
+  sensor-16  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=2   avg_temp=41.47
+  sensor-25  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=2   avg_temp=22.93
+  sensor-44  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=-8.01
+  sensor-47  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=25.6
+----- tumbling_update_batchlog_trickle100 | batch 6 | update | 6 rows -----
+  sensor-11  [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=8.65
+  sensor-18  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=10.3
+  sensor-27  [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=45.59
+  sensor-3   [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=13.28
+  sensor-43  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=58.43
+  sensor-45  [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=-7.94
+----- tumbling_update_batchlog_trickle100 | batch 7 | update | 4 rows -----
+  sensor-11  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=47.85
+  sensor-22  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=26.35
+  sensor-24  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=-6.13
+  sensor-34  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=9.78
+----- tumbling_update_batchlog_trickle100 | batch 8 | update | 4 rows -----
+  sensor-19  [2025-12-17 13:20:00.000000 .. 2025-12-17 13:25:00.000000)  events=1   avg_temp=39.7
+  sensor-26  [2025-12-17 13:15:00.000000 .. 2025-12-17 13:20:00.000000)  events=1   avg_temp=23.43
+  sensor-40  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=34.62
+  sensor-50  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=15.75
+----- tumbling_update_batchlog_trickle100 | batch 9 | update | 1 rows -----
+  sensor-34  [2025-12-17 13:25:00.000000 .. 2025-12-17 13:30:00.000000)  events=1   avg_temp=15.33
+[progress] tumbling_update_batchlog_trickle100
+   batch   0: in=100  watermark=1970-01-01T00:00:00.000Z max=2025-12-17T13:22:07.063Z state=33 dropped_by_watermark=0 sink_rows=-1
+   batch   1: in=100  watermark=2025-12-17T13:12:07.063Z max=2025-12-17T13:29:07.064Z state=9 dropped_by_watermark=0 sink_rows=-1
+   batch   2: in=100  watermark=2025-12-17T13:19:07.064Z max=2025-12-17T13:29:07.065Z state=9 dropped_by_watermark=25 sink_rows=-1
+   batch   3: in=100  watermark=2025-12-17T13:19:07.065Z max=2025-12-17T13:29:07.065Z state=10 dropped_by_watermark=26 sink_rows=-1
+   batch   4: in=100  watermark=2025-12-17T13:19:07.065Z max=2025-12-17T13:29:07.066Z state=13 dropped_by_watermark=21 sink_rows=-1
+   batch   5: in=100  watermark=2025-12-17T13:19:07.066Z max=2025-12-17T13:28:07.067Z state=16 dropped_by_watermark=31 sink_rows=-1
+   batch   6: in=100  watermark=2025-12-17T13:19:07.066Z max=2025-12-17T13:22:07.067Z state=22 dropped_by_watermark=17 sink_rows=-1
+   batch   7: in=100  watermark=2025-12-17T13:19:07.066Z max=2025-12-17T13:29:07.068Z state=26 dropped_by_watermark=20 sink_rows=-1
+   batch   8: in=100  watermark=2025-12-17T13:19:07.068Z max=2025-12-17T13:28:07.068Z state=30 dropped_by_watermark=23 sink_rows=-1
+   batch   9: in=100  watermark=2025-12-17T13:19:07.068Z max=2025-12-17T13:28:07.069Z state=31 dropped_by_watermark=32 sink_rows=-1
+[app] finished tumbling_update_batchlog_trickle100

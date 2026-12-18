@@ -1,0 +1,3 @@
+v1
+{"path":"file:///app/results/sinks/tumbling_append_parquet/part-00000-75417e69-1a58-469b-af31-df4417fa69ef-c000.snappy.parquet","size":5098,"isDir":false,"modificationTime":1797587167839,"blockReplication":1,"blockSize":33554432,"action":"add"}
+{"path":"file:///app/results/sinks/tumbling_append_parquet/part-00001-0414b1f1-5d44-4a6c-8c0b-76411868c88e-c000.snappy.parquet","size":5618,"isDir":false,"modificationTime":1797587167839,"blockReplication":1,"blockSize":33554432,"action":"add"}
