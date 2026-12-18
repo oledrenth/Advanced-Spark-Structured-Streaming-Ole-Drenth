@@ -1,5 +1,55 @@
 # Lab — Advanced Spark Structured Streaming
 
+> **Solution by Ole Drenth** — answers, numbers and observations: [ANSWERS_ADVANCED_SPARK_STREAMING.md](ANSWERS_ADVANCED_SPARK_STREAMING.md) · raw output of every run: [results/](results/)
+
+## Quick start
+
+Requirements: Docker Desktop. Kafka (KRaft) runs in Docker, and Spark 3.5.3 + Python run in a Docker image built from
+[`Dockerfile`](Dockerfile) (Kafka connector jars baked in). Kafka is on `localhost:39092` from the Mac and `kafka:19092` inside Docker.
+
+```bash
+./scripts/run_all.sh          # everything below in one go (~10 min) -> results/
+```
+
+Step by step:
+
+```bash
+./scripts/up.sh                                                    # start Kafka, build the Spark image, create the topics
+./scripts/producer.sh --file data/events_dirty.json --topic events_raw   # replay the 1000 raw lines, unmodified
+
+# 1. validation: invalid -> Kafka topic events_invalid + results/sinks/validate/invalid, valid -> .../valid
+./scripts/spark.sh --query validate --fresh
+python3 scripts/check.py validation                                # compare with the pure-Python reference
+
+# 2-4. windows (watermark 10 min by default); --mode append|update|complete, --sink console|batchlog|json|parquet|kafka
+./scripts/spark.sh --query tumbling --mode update   --sink console  --fresh
+./scripts/spark.sh --query sliding  --mode complete --sink batchlog --fresh            # 5 min / 1 min
+./scripts/spark.sh --query session  --mode append   --sink batchlog --fresh --gap "5 minutes" --tag gap5
+./scripts/spark.sh --query tumbling --mode update   --sink batchlog --fresh --max-offsets-per-trigger 100 --tag trickle100
+
+./scripts/run_windows.sh       # all window / output-mode / sink experiments  -> results/logs/1x-4x_*.txt
+./scripts/run_probe.sh 50 --query tumbling --mode update --sink batchlog --fresh --tag probe   # live late-event probe
+./scripts/reports.sh           # cross-checks + analysis -> results/01..04_*.txt
+
+./scripts/dc.sh down           # stop Kafka when done
+```
+
+From a local `.venv` instead of Docker (Kafka still in Docker):
+
+```bash
+./scripts/local_setup.sh       # .venv with pyspark 3.5.3 + kafka-python; downloads a JDK 17 into .jdk/ if Java is missing
+./scripts/local.sh kafka/producer.py --file data/events_dirty.json --topic events_raw
+./scripts/local.sh spark/streaming_app.py --query tumbling --mode complete --sink batchlog --fresh
+```
+
+Layout: [`spark/schema.py`](spark/schema.py) (schema + validation rules) · [`spark/streaming_app.py`](spark/streaming_app.py)
+(the app: `--help` for all options) · [`kafka/producer.py`](kafka/producer.py) · [`kafka/docker-compose.yml`](kafka/docker-compose.yml) ·
+[`kafka/create_topics.sh`](kafka/create_topics.sh) · [`scripts/check.py`](scripts/check.py) (independent Python reference) ·
+[`data/probe/`](data/probe/) (hand-written probe events; `data/events_dirty.json` is the original file, unmodified).
+Every query has its own checkpoint in `checkpoints/` (git-ignored); `--fresh` resets only that query.
+
+---
+
 ## Time, State, and Data Quality
 
 In the previous lab, you connected Kafka to Spark Structured Streaming and applied basic transformations. In this lab, you will work with **structured but dirty streaming data** and explore the **core challenges of real-world stream processing**:
